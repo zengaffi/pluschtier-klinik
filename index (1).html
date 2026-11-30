@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plüschtier-Klinik</title>
+<meta name="description" content="Plüschtier-Klinik – Reparaturen für Plüschtiere und eine Spendensammlung für ein Kinderprojekt.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23C69C72'/></svg>">
+<style>
+  :root{
+    --cream:#FBF6EE; --cream-2:#F4EADB; --brown:#C69C72; --brown-d:#9C7350;
+    --honey:#E8C9A0; --cocoa:#4A3B2F; --cocoa-2:#6E5A49; --white:#FFFDF9;
+    --radius:18px;
+    --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Varela Round", "Nunito", system-ui, sans-serif;
+    --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:76px}
+  body{margin:0; background:var(--cream); color:var(--cocoa); font-family:var(--body); font-size:17px; line-height:1.6}
+  h1,h2,h3{font-family:var(--round); line-height:1.2; margin:0 0 .5em}
+  h2{font-size:clamp(1.6rem,4vw,2.1rem); text-align:center}
+  h3{font-size:1.1rem}
+  a{color:var(--brown-d)}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 20px}
+  section{padding:72px 0}
+  .alt{background:var(--cream-2)}
+  .intro{text-align:center; max-width:620px; margin:0 auto 36px; color:var(--cocoa-2)}
+  .small{font-size:.9rem; color:var(--cocoa-2)}
+  .note{text-align:center; margin-top:26px}
+
+  /* placeholder marker – things still to fill in */
+  .ph{background:#FFE9B8; border:1.5px dashed #D9A441; border-radius:6px; padding:0 5px}
+
+  /* stitched card */
+  .stitch{background:var(--white); border-radius:var(--radius); padding:26px; position:relative; box-shadow:0 2px 10px rgba(74,59,47,.06)}
+  .stitch::after{content:""; position:absolute; inset:8px; border:1.5px dashed var(--honey); border-radius:calc(var(--radius) - 7px); pointer-events:none}
+  .stitch p{margin:0; color:var(--cocoa-2)}
+
+  /* header */
+  header{position:sticky; top:0; z-index:10; background:rgba(251,246,238,.94); backdrop-filter:blur(6px); border-bottom:1.5px dashed var(--honey)}
+  .bar{display:flex; align-items:center; gap:16px; height:64px}
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--round); font-weight:700; font-size:1.15rem; color:var(--cocoa); text-decoration:none; white-space:nowrap}
+  /* LOGO: replace the span below with <img src="logo.svg" alt="" width="36" height="36"> */
+  .logo-ph{width:36px; height:36px; border-radius:50%; border:1.5px dashed #D9A441; background:#FFE9B8; display:grid; place-items:center; font-size:.6rem; color:var(--cocoa-2)}
+  nav{display:flex; gap:2px; margin-left:auto; overflow-x:auto; scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{text-decoration:none; color:var(--cocoa-2); padding:6px 10px; border-radius:99px; white-space:nowrap; font-size:.95rem}
+  nav a:hover{background:var(--cream-2)}
+  .seg{display:inline-flex; gap:2px; background:var(--cream-2); border-radius:99px; padding:3px}
+  .seg button{border:0; background:none; font:inherit; font-size:.82rem; font-weight:700; color:var(--cocoa-2); padding:4px 11px; border-radius:99px; cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--brown); color:#fff}
+
+  .btn{display:inline-block; font-family:var(--round); font-weight:700; text-decoration:none; padding:12px 26px; border-radius:99px; background:var(--brown); color:#fff; transition:background .15s}
+  .btn:hover{background:var(--brown-d)}
+  .btn.light{background:transparent; color:var(--cocoa); border:1.5px solid var(--brown)}
+  .btn.light:hover{background:var(--white)}
+
+  /* hero */
+  .hero{padding:90px 0 70px; text-align:center}
+  .hero h1{font-size:clamp(2.4rem,6vw,3.6rem)}
+  .hero p{font-size:1.12rem; color:var(--cocoa-2); max-width:600px; margin:0 auto}
+  .ctas{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:30px 0 0}
+
+  .divider{display:flex; align-items:center; justify-content:center; gap:12px}
+  .divider span{flex:0 1 220px; border-top:2px dashed var(--honey)}
+  .divider svg{width:26px; height:26px}
+
+  /* grids */
+  .grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+
+  /* steps */
+  .steps{counter-reset:s; display:grid; grid-template-columns:repeat(5,1fr); gap:14px; list-style:none; padding:0; margin:0 0 56px}
+  .steps li{counter-increment:s; text-align:center; padding:22px 14px}
+  .steps li::before{content:counter(s); display:grid; place-items:center; width:38px; height:38px; margin:0 auto 10px; border-radius:50%; background:var(--brown); color:#fff; font-family:var(--round); font-weight:700}
+  .steps p{font-size:.93rem}
+
+  .tier{text-align:center}
+  .price{font-family:var(--round); font-size:1.5rem; font-weight:700; color:var(--brown-d); margin:4px 0 8px}
+  .disclaimer{max-width:680px; margin:22px auto 0; text-align:center; color:var(--cocoa-2); font-size:.95rem}
+  .pay{margin-top:28px}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .chips span{background:var(--cream-2); padding:3px 12px; border-radius:99px; font-size:.88rem; font-weight:700}
+  .future{margin-top:18px; padding:16px 22px; border:1.5px dashed var(--honey); border-radius:var(--radius); color:var(--cocoa-2); font-size:.93rem}
+  .future strong{color:var(--cocoa)}
+
+  /* gallery with before/after */
+  .file{padding:0; overflow:hidden}
+  .pic{position:relative; aspect-ratio:4/3; background:var(--cream-2)}
+  .pic .layer{position:absolute; inset:0; display:grid; place-items:center; color:var(--cocoa-2); font-size:.9rem}
+  .pic .layer img{width:100%; height:100%; object-fit:cover}
+  .ba[data-show="before"] .layer.after, .ba[data-show="after"] .layer.before{display:none}
+  .pic .tag{position:absolute; top:12px; left:12px; z-index:1; background:var(--white); font-size:.75rem; font-weight:700; padding:2px 10px; border-radius:99px}
+  .ba .seg{position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:1; background:rgba(255,253,249,.92)}
+  .file .body{padding:20px 24px 26px}
+  .file dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:.93rem}
+  .file dt{font-weight:700}
+  .file dd{margin:0; color:var(--cocoa-2)}
+
+  /* donations */
+  .totals{display:grid; grid-template-columns:1fr; max-width:320px; margin:0 auto 28px}
+  .total{background:var(--brown); color:#fff; border-radius:var(--radius); padding:22px; text-align:center}
+  .total .lbl{font-size:.85rem; letter-spacing:.05em; text-transform:uppercase; opacity:.9}
+  .total .big{font-family:var(--round); font-size:2rem; font-weight:700}
+  table{width:100%; border-collapse:collapse; font-size:.95rem}
+  th,td{text-align:left; padding:10px 8px; border-bottom:1.5px dashed var(--cream-2)}
+  th{font-family:var(--round)}
+  .num{text-align:right}
+
+  /* about */
+  .about{display:grid; grid-template-columns:1fr 1.4fr; gap:36px; align-items:center}
+  .photo{aspect-ratio:1; border-radius:50%; border:1.5px dashed var(--honey); background:var(--cream-2); display:grid; place-items:center; text-align:center; padding:30px; color:var(--cocoa-2); max-width:300px; width:100%; margin:0 auto; overflow:hidden}
+
+  /* form */
+  .formbox{max-width:680px; margin:0 auto; text-align:center}
+  #tally-form{display:block; margin:12px 0 10px; border:0}
+
+  footer{background:var(--cocoa); color:var(--cream); padding:40px 0}
+  footer .row{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  footer strong{font-family:var(--round)}
+  details{margin-top:16px; background:rgba(255,255,255,.06); border-radius:12px; padding:12px 18px}
+  summary{cursor:pointer; font-weight:700}
+  details p, details ol{font-size:.92rem; opacity:.9}
+  details ol{padding-left:1.3em} details li{margin:.4em 0}
+  footer .ph{color:var(--cocoa)}
+
+  @media (max-width:900px){
+    .grid4{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr 1fr}
+    .about{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    nav{display:none}
+    .grid4,.grid3,.grid2,.steps,.totals{grid-template-columns:1fr}
+    section{padding:52px 0}
+    .hero{padding:60px 0 50px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="button" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="17" fill="#C69C72"/><circle cx="20" cy="20" r="12" fill="none" stroke="#E8C9A0" stroke-width="2"/>
+    <circle cx="16" cy="16" r="2.4" fill="#FBF6EE"/><circle cx="24" cy="16" r="2.4" fill="#FBF6EE"/>
+    <circle cx="16" cy="24" r="2.4" fill="#FBF6EE"/><circle cx="24" cy="24" r="2.4" fill="#FBF6EE"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="logo-ph">Logo</span>Plüschtier-Klinik</a>
+    <nav aria-label="Menü">
+      <a href="#behandlungen" data-i18n="nav_treat">Behandlungen</a>
+      <a href="#ablauf" data-i18n="nav_how">So funktioniert's</a>
+      <a href="#patienten" data-i18n="nav_gallery">Patienten</a>
+      <a href="#spenden" data-i18n="nav_donate">Spendenprojekt</a>
+      <a href="#ueber-mich" data-i18n="nav_about">Über mich</a>
+    </nav>
+    <div class="seg langs" role="group" aria-label="Sprache / Langue / Language">
+      <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <h1>Plüschtier-Klinik</h1>
+    <p data-i18n="hero_text">Ich repariere kaputte Plüschtiere – und sammle dabei Spenden für ein Projekt, das Kindern hilft. Du bezahlst nur einen Beitrag an Material und Porto. Was du freiwillig dazugibst, geht vollständig an das Spendenprojekt.</p>
+    <div class="ctas">
+      <a class="btn" href="#anmelden" data-i18n="cta_admit">Patient anmelden</a>
+      <a class="btn light" href="#ablauf" data-i18n="nav_how">So funktioniert's</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><span></span><svg><use href="#button"/></svg><span></span></div>
+
+<!-- ============ TREATMENTS ============ -->
+<section id="behandlungen">
+  <div class="wrap">
+    <h2 data-i18n="treat_title">Behandlungen</h2>
+    <p class="intro" data-i18n="treat_intro">Das wird in der Klinik behandelt:</p>
+    <div class="grid4">
+      <div class="stitch"><h3 data-i18n="t1_h">Nähte &amp; Löcher</h3><p data-i18n="t1_p">Aufgeplatzte Nähte, Risse und kleine Löcher werden sorgfältig zugenäht.</p></div>
+      <div class="stitch"><h3 data-i18n="t2_h">Neue Füllung</h3><p data-i18n="t2_p">Platt gekuschelt oder klumpig? Frische Füllung macht wieder rund und weich.</p></div>
+      <div class="stitch"><h3 data-i18n="t3_h">Augen, Nasen &amp; Details</h3><p data-i18n="t3_p">Verlorene Knopfaugen, ausgefranste Nasen und gestickte Gesichter werden ersetzt.</p></div>
+      <div class="stitch"><h3 data-i18n="t4_h">Flicken &amp; Fell</h3><p data-i18n="t4_p">Abgewetzte Stellen und kahle Flecken bekommen passenden Stoff oder einen Flicken.</p></div>
+    </div>
+    <p class="note small" data-i18n="treat_note">Nicht sicher, ob dein Plüschtier behandelt werden kann? Melde es einfach an – ich schaue mir die Fotos an und sage dir ehrlich, was möglich ist.</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="ablauf" class="alt">
+  <div class="wrap">
+    <h2 data-i18n="how_title">So funktioniert's</h2>
+    <p class="intro" data-i18n="how_intro">Von der Anmeldung bis zur Heimreise in fünf Schritten.</p>
+    <ol class="steps">
+      <li class="stitch"><h3 data-i18n="s1_h">Anmelden</h3><p data-i18n="s1_p">Fülle das Aufnahmeformular aus und lade ein paar Fotos hoch. Bitte schicke nichts ohne Anmeldung.</p></li>
+      <li class="stitch"><h3 data-i18n="s2_h">Diagnose</h3><p data-i18n="s2_p">Ich melde mich per E-Mail mit einer Einschätzung, dem Unkostenbeitrag und der Versandadresse.</p></li>
+      <li class="stitch"><h3 data-i18n="s3_h">Einliefern</h3><p data-i18n="s3_p">Schicke deinen Liebling sauber und gut verpackt, am besten mit Sendungsverfolgung.</p></li>
+      <li class="stitch"><h3 data-i18n="s4_h">Behandlung</h3><p data-i18n="s4_p">Dein Plüschtier wird mit viel Geduld geflickt. Auf Wunsch bekommst du Vorher-Nachher-Fotos.</p></li>
+      <li class="stitch"><h3 data-i18n="s5_h">Heimreise</h3><p data-i18n="s5_p">Nach der Bezahlung reist der Patient gesund nach Hause.</p></li>
+    </ol>
+
+    <h2 data-i18n="tiers_title" style="font-size:1.6rem">Unkostenbeitrag</h2>
+    <p class="intro" data-i18n="tiers_intro">Der Unkostenbeitrag deckt Material und Porto – ich verdiene daran nichts. Als Richtwert:</p>
+    <div class="grid3">
+      <div class="stitch tier"><h3 data-i18n="tier1_h">Kleine Reparatur</h3><div class="price"><span class="ph">CHF X–Y</span></div><p data-i18n="tier1_p">z. B. eine offene Naht oder ein neues Knopfauge</p></div>
+      <div class="stitch tier"><h3 data-i18n="tier2_h">Mittlere Behandlung</h3><div class="price"><span class="ph">CHF X–Y</span></div><p data-i18n="tier2_p">z. B. mehrere Stellen oder neue Füllung</p></div>
+      <div class="stitch tier"><h3 data-i18n="tier3_h">Grosse Operation</h3><div class="price"><span class="ph">CHF X–Y</span></div><p data-i18n="tier3_p">z. B. Flicken, Fellreparatur oder viele Baustellen</p></div>
+    </div>
+    <p class="disclaimer" data-i18n="tier_disc"><strong>Jeder Fall ist anders.</strong> Das Porto hängt von Grösse und Gewicht ab, das Material von der Reparatur. Nach der Diagnose schlage ich dir einen Beitrag vor, und wir einigen uns gemeinsam darauf – bevor du etwas verschickst.</p>
+
+    <div class="grid2 pay">
+      <div class="stitch"><h3 data-i18n="pay_h">Bezahlen</h3><p data-i18n="pay_p">Die Zahlungsangaben bekommst du nach der Diagnose per E-Mail.</p>
+        <div class="chips"><span>TWINT</span><span data-i18n="pay_bank">Banküberweisung</span></div></div>
+      <div class="stitch"><h3 data-i18n="don_h">Freiwillige Spende</h3><p data-i18n="don_p">Zusätzlich kannst du für das <a href="#spenden">Spendenprojekt</a> spenden – entweder direkt an die Organisation oder zusammen mit dem Unkostenbeitrag. Jeder Franken geht vollständig dorthin.</p></div>
+    </div>
+
+    <div class="future" data-i18n="future"><strong>Vielleicht bald auch vor Ort:</strong> Ich überlege, ab und zu eine Sprechstunde anzubieten, zum Beispiel in einem Repair Café. Falls es so weit ist, findest du die Termine hier.</div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<!-- PHOTOS: for each patient, replace the placeholder <span> inside .layer.before / .layer.after with
+     <img src="patienten/bruno-vorher.jpg" alt="Bruno vorher">  and  <img src="patienten/bruno-nachher.jpg" alt="Bruno nachher"> -->
+<section id="patienten">
+  <div class="wrap">
+    <h2 data-i18n="gal_title">Patientenakten</h2>
+    <p class="intro" data-i18n="gal_intro">Einige Patienten, die die Klinik gesund verlassen haben. Tippe auf «Vorher» und «Nachher».</p>
+    <div class="grid3">
+      <article class="stitch file">
+        <div class="pic ba" data-show="before">
+          <span class="tag" data-i18n="gal_example">Beispiel</span>
+          <div class="layer before"><span data-i18n="ph_before">Foto vorher</span></div>
+          <div class="layer after"><span data-i18n="ph_after">Foto nachher</span></div>
+          <div class="seg"><button type="button" data-show="before" data-i18n="gal_before">Vorher</button><button type="button" data-show="after" data-i18n="gal_after">Nachher</button></div>
+        </div>
+        <div class="body"><h3>Bruno</h3><dl>
+          <dt data-i18n="gal_diag">Diagnose</dt><dd data-i18n="g1_d">Offene Naht am Arm, Füllung tritt aus</dd>
+          <dt data-i18n="gal_treat">Behandlung</dt><dd data-i18n="g1_t">Naht geschlossen, Füllung ergänzt</dd></dl></div>
+      </article>
+      <article class="stitch file">
+        <div class="pic ba" data-show="before">
+          <span class="tag" data-i18n="gal_example">Beispiel</span>
+          <div class="layer before"><span data-i18n="ph_before">Foto vorher</span></div>
+          <div class="layer after"><span data-i18n="ph_after">Foto nachher</span></div>
+          <div class="seg"><button type="button" data-show="before" data-i18n="gal_before">Vorher</button><button type="button" data-show="after" data-i18n="gal_after">Nachher</button></div>
+        </div>
+        <div class="body"><h3>Lilo</h3><dl>
+          <dt data-i18n="gal_diag">Diagnose</dt><dd data-i18n="g2_d">Ein Ohr fast abgerissen</dd>
+          <dt data-i18n="gal_treat">Behandlung</dt><dd data-i18n="g2_t">Ohr wieder angenäht und verstärkt</dd></dl></div>
+      </article>
+      <article class="stitch file">
+        <div class="pic ba" data-show="before">
+          <span class="tag" data-i18n="gal_example">Beispiel</span>
+          <div class="layer before"><span data-i18n="ph_before">Foto vorher</span></div>
+          <div class="layer after"><span data-i18n="ph_after">Foto nachher</span></div>
+          <div class="seg"><button type="button" data-show="before" data-i18n="gal_before">Vorher</button><button type="button" data-show="after" data-i18n="gal_after">Nachher</button></div>
+        </div>
+        <div class="body"><h3>Fridolin</h3><dl>
+          <dt data-i18n="gal_diag">Diagnose</dt><dd data-i18n="g3_d">Knopfauge verloren</dd>
+          <dt data-i18n="gal_treat">Behandlung</dt><dd data-i18n="g3_t">Neues Auge angenäht</dd></dl></div>
+      </article>
+    </div>
+    <p class="note small" data-i18n="gal_note">Das sind Beispiele – die ersten echten Patienten (mit Erlaubnis ihrer Besitzer) folgen bald.</p>
+  </div>
+</section>
+
+<!-- ============ DONATION PROJECT ============ -->
+<section id="spenden" class="alt">
+  <div class="wrap">
+    <h2 data-i18n="dn_title">Das Spendenprojekt</h2>
+    <p class="intro" data-i18n="dn_intro">Die Plüschtier-Klinik ist auch eine Spendensammlung: Mit jeder Reparatur sammle ich Spenden für <span class="ph">[ein Projekt, das Kindern hilft – wird bald bekanntgegeben]</span>. Hier siehst du genau, wie viel zusammenkommt und wohin es geht.</p>
+    <div class="totals">
+      <div class="total"><div class="lbl" data-i18n="rep_in">Bisher gesammelt</div><div class="big">CHF 0</div></div>
+    </div>
+    <div class="grid2">
+      <div class="stitch"><h3 data-i18n="dn_gift_h">Deine Spende</h3><p data-i18n="dn_gift_p">Freiwillig und in beliebiger Höhe – du hast zwei Möglichkeiten:<br><strong>Direkt an die Organisation</strong> spenden (<a href="#" class="ph">[Link zur Organisation]</a>) – dann bekommst du von ihr auch eine Spendenbescheinigung.<br><strong>Zusammen mit dem Unkostenbeitrag</strong> einen Betrag deiner Wahl dazuzahlen – ich leite ihn zu 100 % weiter.</p></div>
+      <div class="stitch"><h3 data-i18n="dn_cost_h">Der Unkostenbeitrag</h3><p data-i18n="dn_cost_p">Deckt nur Material und Porto und wird getrennt von den Spenden abgerechnet.</p></div>
+    </div>
+    <div class="stitch" style="margin-top:18px">
+      <h3 data-i18n="rep_h">Spendenbericht</h3>
+      <table>
+        <thead><tr><th data-i18n="rep_period">Zeitraum</th><th class="num" data-i18n="rep_amount">Betrag</th><th class="num" data-i18n="rep_proof">Bestätigung</th></tr></thead>
+        <tbody><tr><td data-i18n="rep_first">Erster Bericht nach dem Start</td><td class="num">CHF 0</td><td class="num">–</td></tr></tbody>
+      </table>
+      <p class="small" style="margin-top:12px" data-i18n="rep_note">Nach jeder Überweisung veröffentliche ich hier die Bestätigung der Organisation. Der Betrag zeigt nur die Spenden, die über die Klinik gesammelt wurden – direkte Spenden an die Organisation sind nicht enthalten. Für Spenden über die Klinik kann ich keine Spendenbescheinigung ausstellen; wenn du eine brauchst, spende am besten direkt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="ueber-mich">
+  <div class="wrap about">
+    <!-- PHOTO: replace the text inside .photo with <img src="ich.jpg" alt="" style="width:100%;height:100%;object-fit:cover"> and remove the padding -->
+    <div class="photo" data-i18n="about_photo">Foto: deine Hände bei der Arbeit oder dein Nähtisch</div>
+    <div>
+      <h2 style="text-align:left" data-i18n="about_title">Über mich</h2>
+      <h3 data-i18n="about_hi">Hallo, ich bin <span class="ph">[Vorname]</span>!</h3>
+      <p data-i18n="about_p"><span class="ph">[Ein paar Sätze über dich: Seit wann nähst du? Warum liegt dir das am Herzen? Gibt es ein Plüschtier, mit dem alles angefangen hat?]</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMISSION FORM ============ -->
+<section id="anmelden" class="alt">
+  <div class="wrap">
+    <div class="stitch formbox">
+      <h2 data-i18n="adm_title">Patient anmelden</h2>
+      <p data-i18n="adm_p">Erzähl mir von deinem Plüschtier: wie es heisst, was ihm fehlt, und ein paar Fotos. Ich melde mich innerhalb von <span class="ph">[X]</span> Tagen.</p>
+      <!-- TALLY: the form IDs per language are set in the script at the bottom (const FORMS) -->
+      <iframe id="tally-form" loading="lazy" width="100%" height="500" frameborder="0" marginheight="0" marginwidth="0" title="Aufnahmeformular"></iframe>
+      <p class="small" id="form-lang-note" data-i18n="adm_onlyde" hidden>Das Formular gibt es vorerst nur auf Deutsch.</p>
+      <p class="small" data-i18n="adm_mail">Fragen? Schreib mir an <span class="ph">[klinik@deine-domain.ch]</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <strong>Plüschtier-Klinik</strong>
+      <span data-i18n="ft_love">Mit Nadel, Faden und Geduld.</span>
+    </div>
+    <details id="bedingungen">
+      <summary data-i18n="cond_h">Bedingungen</summary>
+      <div data-i18n="cond_p"><span class="ph">Entwurf – vor dem Start prüfen.</span>
+<ol>
+<li><strong>Anmeldung:</strong> Bitte schicke kein Plüschtier ohne vorherige Anmeldung und meine Bestätigung per E-Mail.</li>
+<li><strong>Sauberkeit:</strong> Bitte schicke nur saubere Plüschtiere – ohne Schimmel, Ungeziefer, starke Verschmutzung oder Rauchgeruch. Sonst schicke ich das Plüschtier unbehandelt zurück, und du bezahlst das Rückporto.</li>
+<li><strong>Versand:</strong> Der Versand zu mir erfolgt auf dein Risiko. Bitte verpacke das Plüschtier gut und verwende am besten eine Sendung mit Sendungsverfolgung.</li>
+<li><strong>Unkostenbeitrag:</strong> Nach der Diagnose schlage ich dir einen Unkostenbeitrag für Material und Rückporto vor. Erst wenn wir uns einig sind, schickst du das Plüschtier. Stellt sich während der Behandlung etwas Unerwartetes heraus, melde ich mich, bevor ich weitermache. Der Beitrag ist vor dem Rückversand zu bezahlen.</li>
+<li><strong>Keine Garantie:</strong> Ich arbeite mit viel Sorgfalt. Besonders bei sehr alten oder empfindlichen Stücken kann ich aber nicht garantieren, dass jede Reparatur gelingt oder das Plüschtier danach genau gleich aussieht wie früher.</li>
+<li><strong>Nicht reparierbar:</strong> Ist eine Reparatur nicht möglich, melde ich mich bei dir. Du bezahlst dann nur das Rückporto.</li>
+<li><strong>Fotos:</strong> Ich mache Vorher-Nachher-Fotos für dich. In der Galerie zeige ich sie nur, wenn du im Formular zugestimmt hast. Du kannst diese Zustimmung jederzeit per E-Mail widerrufen.</li>
+<li><strong>Deine Daten:</strong> Deinen Namen, deine E-Mail-Adresse, deine Telefonnummer (falls du sie freiwillig angibst) und deine Adresse für die Rücksendung verwende ich nur für die Behandlung, die Bezahlung und den Rückversand. Sobald dein Plüschtier wieder bei dir angekommen ist, lösche ich deine Adresse und die übrigen Angaben.</li>
+<li><strong>Spenden:</strong> Spenden sind freiwillig und haben keinen Einfluss auf die Behandlung. Spenden, die du mir zusammen mit dem Unkostenbeitrag zahlst, leite ich vollständig an das Spendenprojekt weiter.</li>
+</ol></div>
+    </details>
+    <details>
+      <summary data-i18n="imp_h">Impressum</summary>
+      <p data-i18n="imp_p">Plüschtier-Klinik – private, nicht gewinnorientierte Initiative<br><span class="ph">[Vorname Nachname]</span><br><span class="ph">[Ort / Adresse]</span>, Schweiz<br>E-Mail: <span class="ph">[klinik@deine-domain.ch]</span></p>
+    </details>
+    <details>
+      <summary data-i18n="dsg_h">Datenschutz</summary>
+      <p data-i18n="dsg_p"><span class="ph">Entwurf – vor dem Start prüfen.</span><br>
+      Diese Website wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse. Die Website verwendet keine Cookies und kein Tracking; nur deine Sprachwahl wird lokal in deinem Browser gespeichert.<br>
+      Wenn du das Aufnahmeformular ausfüllst, werden deine Angaben (Name, E-Mail, freiwillig Telefonnummer, Angaben zum Plüschtier) und Fotos über Tally (Tally BV, Belgien) an mich übermittelt. Deine Adresse für die Rücksendung schickst du mir per E-Mail. Ich verwende alle Angaben nur, um Reparatur, Versand und Bezahlung abzuwickeln, und lösche sie, sobald dein Plüschtier wieder bei dir angekommen ist. Fotos zeige ich in der Galerie nur mit deiner Einwilligung.<br>
+      Du kannst jederzeit Auskunft, Berichtigung oder Löschung deiner Daten verlangen: <span class="ph">[klinik@deine-domain.ch]</span></p>
+    </details>
+  </div>
+</footer>
+
+<script>
+const T = {
+fr:{
+ nav_treat:"Soins", nav_how:"Comment ça marche", nav_gallery:"Patients", nav_donate:"Projet de dons", nav_about:"À propos",
+ hero_text:"Je répare les peluches abîmées – et je collecte en même temps des dons pour un projet qui aide les enfants. Tu paies seulement une participation au matériel et au port. Ce que tu ajoutes librement est reversé entièrement au projet.",
+ cta_admit:"Inscrire un patient", cta_donate:"Voir le projet de dons", hero_total:"Collecté jusqu’ici :",
+ treat_title:"Soins", treat_intro:"Voici ce que la clinique soigne :",
+ t1_h:"Coutures &amp; trous", t1_p:"Coutures ouvertes, déchirures et petits trous sont recousus avec soin.",
+ t2_h:"Nouveau rembourrage", t2_p:"Tout plat ou plein de grumeaux ? Un rembourrage frais le rend à nouveau rond et doux.",
+ t3_h:"Yeux, nez &amp; détails", t3_p:"Yeux-boutons perdus, nez effilochés et visages brodés sont remplacés.",
+ t4_h:"Pièces &amp; fourrure", t4_p:"Les endroits usés et pelés reçoivent un tissu assorti ou une pièce.",
+ treat_note:"Pas sûr·e que ta peluche puisse être soignée ? Inscris-la simplement – je regarde les photos et je te dis honnêtement ce qui est possible.",
+ how_title:"Comment ça marche", how_intro:"De l’inscription au retour à la maison en cinq étapes.",
+ s1_h:"S’inscrire", s1_p:"Remplis le formulaire d’admission et ajoute quelques photos. Merci de ne rien envoyer sans inscription.",
+ s2_h:"Diagnostic", s2_p:"Je te réponds par e-mail avec une évaluation, la participation aux frais et l’adresse d’envoi.",
+ s3_h:"Admission", s3_p:"Envoie ta peluche propre et bien emballée, idéalement avec suivi.",
+ s4_h:"Traitement", s4_p:"Ta peluche est réparée avec beaucoup de patience. Sur demande, tu reçois des photos avant/après.",
+ s5_h:"Retour", s5_p:"Après le paiement, le patient rentre guéri à la maison.",
+ tiers_title:"Participation aux frais", tiers_intro:"La participation couvre le matériel et le port – je n’y gagne rien. À titre indicatif :",
+ tier1_h:"Petite réparation", tier1_p:"p. ex. une couture ouverte ou un nouvel œil-bouton",
+ tier2_h:"Soin moyen", tier2_p:"p. ex. plusieurs endroits ou nouveau rembourrage",
+ tier3_h:"Grosse opération", tier3_p:"p. ex. pièces, fourrure ou beaucoup de travaux",
+ tier_disc:"<strong>Chaque cas est différent.</strong> Le port dépend de la taille et du poids, le matériel de la réparation. Après le diagnostic, je te propose une participation et nous nous mettons d’accord ensemble – avant que tu n’envoies quoi que ce soit.",
+ pay_h:"Paiement", pay_p:"Tu reçois les informations de paiement par e-mail après le diagnostic.", pay_bank:"Virement bancaire",
+ don_h:"Don libre", don_p:"Tu peux aussi faire un don pour le <a href=\"#spenden\">projet de dons</a> – directement à l’organisation ou avec la participation aux frais. Chaque franc y est reversé entièrement.",
+ future:"<strong>Peut-être bientôt aussi sur place :</strong> j’envisage de proposer de temps en temps une consultation, par exemple dans un Repair Café. Le cas échéant, tu trouveras les dates ici.",
+ gal_title:"Dossiers patients", gal_intro:"Quelques patients qui ont quitté la clinique en pleine forme. Touche «&nbsp;Avant&nbsp;» et «&nbsp;Après&nbsp;».",
+ gal_example:"Exemple", gal_before:"Avant", gal_after:"Après", ph_before:"Photo avant", ph_after:"Photo après",
+ gal_diag:"Diagnostic", gal_treat:"Traitement",
+ g1_d:"Couture ouverte au bras, le rembourrage s’échappe", g1_t:"Couture refermée, rembourrage complété",
+ g2_d:"Une oreille presque arrachée", g2_t:"Oreille recousue et renforcée",
+ g3_d:"Œil-bouton perdu", g3_t:"Nouvel œil cousu",
+ gal_note:"Ce sont des exemples – les premiers vrais patients (avec l’accord de leurs propriétaires) arrivent bientôt.",
+ dn_title:"Le projet de dons",
+ dn_intro:"La Plüschtier-Klinik est aussi une collecte de dons : à chaque réparation, je collecte des dons pour <span class=\"ph\">[un projet qui aide les enfants – annoncé bientôt]</span>. Ici, tu vois exactement combien est récolté et où cela va.",
+ dn_gift_h:"Ton don", dn_gift_p:"Libre et du montant de ton choix – tu as deux possibilités :<br><strong>Donner directement à l’organisation</strong> (<a href=\"#\" class=\"ph\">[lien vers l’organisation]</a>) – elle te délivre alors aussi une attestation de don.<br><strong>Ajouter un montant de ton choix</strong> lors du paiement de la participation aux frais – je le reverse à 100 %.",
+ dn_cost_h:"La participation aux frais", dn_cost_p:"Couvre uniquement le matériel et le port et est comptabilisée séparément des dons.",
+ rep_h:"Rapport des dons", rep_period:"Période", rep_in:"Collecté jusqu’ici", rep_amount:"Montant", rep_proof:"Confirmation", rep_first:"Premier rapport après le lancement",
+ rep_note:"Après chaque versement, je publie ici la confirmation de l’organisation. Le montant ne comprend que les dons collectés via la clinique – les dons faits directement à l’organisation n’y figurent pas. Je ne peux pas délivrer d’attestation pour les dons via la clinique ; si tu en as besoin, donne plutôt directement.",
+ about_photo:"Photo : tes mains au travail ou ta table de couture",
+ about_title:"À propos", about_hi:"Bonjour, je suis <span class=\"ph\">[Prénom]</span> !",
+ about_p:"<span class=\"ph\">[Quelques phrases sur toi : depuis quand couds-tu ? Pourquoi est-ce important pour toi ? Y a-t-il une peluche avec laquelle tout a commencé ?]</span>",
+ adm_title:"Inscrire un patient", adm_p:"Parle-moi de ta peluche : son nom, ce qui ne va pas, et quelques photos. Je te réponds dans les <span class=\"ph\">[X]</span> jours.",
+ adm_cond:"<strong>Uniquement des peluches propres</strong> – sans moisissure, vermine ni odeur de fumée. En t’inscrivant, tu acceptes les <a href=\"#bedingungen\">conditions</a>.",
+ adm_onlyde:"Le formulaire n’est pour l’instant disponible qu’en allemand – merci de ta compréhension.", adm_mail:"Des questions ? Écris-moi à <span class=\"ph\">[klinik@deine-domain.ch]</span>",
+ ft_love:"Avec aiguille, fil et patience.",
+ cond_h:"Conditions", cond_p:"<span class=\"ph\">Brouillon – à vérifier avant le lancement.</span><ol><li><strong>Inscription :</strong> merci de ne pas envoyer de peluche sans inscription préalable et sans ma confirmation par e-mail.</li><li><strong>Propreté :</strong> merci de n’envoyer que des peluches propres – sans moisissure, vermine, saleté importante ni odeur de fumée. Sinon, je renvoie la peluche sans la soigner et le port de retour est à ta charge.</li><li><strong>Envoi :</strong> l’envoi jusqu’à moi se fait à tes risques. Emballe bien la peluche et utilise de préférence un envoi avec suivi.</li><li><strong>Participation aux frais :</strong> après le diagnostic, je te propose une participation pour le matériel et le port de retour. Tu n’envoies la peluche qu’une fois que nous sommes d’accord. Si quelque chose d’inattendu apparaît pendant le traitement, je te contacte avant de continuer. La participation est à payer avant le renvoi.</li><li><strong>Pas de garantie :</strong> je travaille avec beaucoup de soin. Mais surtout pour les pièces très anciennes ou fragiles, je ne peux pas garantir que chaque réparation réussisse ni que la peluche ait exactement le même aspect qu’avant.</li><li><strong>Pas réparable :</strong> si une réparation n’est pas possible, je te contacte. Tu ne paies alors que le port de retour.</li><li><strong>Photos :</strong> je fais des photos avant/après pour toi. Je ne les montre dans la galerie que si tu as donné ton accord dans le formulaire. Tu peux retirer cet accord à tout moment par e-mail.</li><li><strong>Tes données :</strong> j’utilise ton nom, ton adresse e-mail, ton numéro de téléphone (si tu le donnes volontairement) et ton adresse de retour uniquement pour le traitement, le paiement et le renvoi. Dès que ta peluche est bien arrivée chez toi, je supprime ton adresse et les autres informations.</li><li><strong>Dons :</strong> les dons sont libres et n’ont aucune influence sur le traitement. Les dons que tu me verses avec la participation aux frais sont reversés entièrement au projet de dons.</li></ol>",
+ imp_h:"Mentions légales",
+ imp_p:"Plüschtier-Klinik – initiative privée à but non lucratif<br><span class=\"ph\">[Prénom Nom]</span><br><span class=\"ph\">[Lieu / adresse]</span>, Suisse<br>E-mail : <span class=\"ph\">[klinik@deine-domain.ch]</span>",
+ dsg_h:"Protection des données",
+ dsg_p:"<span class=\"ph\">Brouillon – à vérifier avant le lancement.</span><br>Ce site est hébergé via GitHub Pages (GitHub Inc., États-Unis). Lors de la visite, GitHub traite des données techniquement nécessaires comme ton adresse IP. Le site n’utilise ni cookies ni suivi ; seul ton choix de langue est enregistré localement dans ton navigateur.<br>Si tu remplis le formulaire d’admission, tes informations (nom, e-mail, téléphone facultatif, informations sur la peluche) et photos me sont transmises via Tally (Tally BV, Belgique). Tu m’envoies ton adresse de retour par e-mail. J’utilise toutes ces informations uniquement pour la réparation, l’envoi et le paiement, et je les supprime dès que ta peluche est bien arrivée chez toi. Je ne montre les photos dans la galerie qu’avec ton accord.<br>Tu peux à tout moment demander l’accès, la rectification ou la suppression de tes données : <span class=\"ph\">[klinik@deine-domain.ch]</span>"
+},
+en:{
+ nav_treat:"Treatments", nav_how:"How it works", nav_gallery:"Patients", nav_donate:"Donation project", nav_about:"About me",
+ hero_text:"I repair broken plush toys – and collect donations along the way for a project that helps children. You only pay a contribution towards materials and postage. Whatever you add voluntarily goes entirely to the donation project.",
+ cta_admit:"Admit a patient", cta_donate:"See the donation project", hero_total:"Collected so far:",
+ treat_title:"Treatments", treat_intro:"Here’s what the clinic treats:",
+ t1_h:"Seams &amp; holes", t1_p:"Split seams, tears and small holes are carefully sewn up.",
+ t2_h:"New stuffing", t2_p:"Cuddled flat or lumpy? Fresh stuffing makes it round and soft again.",
+ t3_h:"Eyes, noses &amp; details", t3_p:"Lost button eyes, frayed noses and embroidered faces are replaced.",
+ t4_h:"Patches &amp; fur", t4_p:"Worn spots and bald patches get matching fabric or a patch.",
+ treat_note:"Not sure if your plushie can be treated? Just register it – I’ll look at the photos and tell you honestly what’s possible.",
+ how_title:"How it works", how_intro:"From admission to the journey home in five steps.",
+ s1_h:"Register", s1_p:"Fill in the admission form and upload a few photos. Please don’t send anything without registering first.",
+ s2_h:"Diagnosis", s2_p:"I’ll reply by email with an assessment, the cost contribution and the shipping address.",
+ s3_h:"Check-in", s3_p:"Send your plushie clean and well packed, ideally with tracking.",
+ s4_h:"Treatment", s4_p:"Your plushie is mended with lots of patience. On request you get before/after photos.",
+ s5_h:"Going home", s5_p:"After payment, the patient travels home healthy.",
+ tiers_title:"Cost contribution", tiers_intro:"The contribution covers materials and postage – I don’t earn anything from it. As a guide:",
+ tier1_h:"Small repair", tier1_p:"e.g. one open seam or a new button eye",
+ tier2_h:"Medium treatment", tier2_p:"e.g. several spots or new stuffing",
+ tier3_h:"Major surgery", tier3_p:"e.g. patches, fur repair or lots to fix",
+ tier_disc:"<strong>Every case is different.</strong> Postage depends on size and weight, materials on the repair. After the diagnosis I’ll suggest a contribution and we’ll agree on it together – before you send anything.",
+ pay_h:"Payment", pay_p:"You’ll receive the payment details by email after the diagnosis.", pay_bank:"Bank transfer",
+ don_h:"Voluntary donation", don_p:"You can also donate to the <a href=\"#spenden\">donation project</a> – either directly to the organisation or together with the cost contribution. Every franc goes there in full.",
+ future:"<strong>Maybe soon in person too:</strong> I’m thinking about offering occasional drop-in hours, for example at a Repair Café. If that happens, you’ll find the dates here.",
+ gal_title:"Patient files", gal_intro:"Some patients who left the clinic healthy and happy. Tap “Before” and “After”.",
+ gal_example:"Example", gal_before:"Before", gal_after:"After", ph_before:"Before photo", ph_after:"After photo",
+ gal_diag:"Diagnosis", gal_treat:"Treatment",
+ g1_d:"Open seam on the arm, stuffing escaping", g1_t:"Seam closed, stuffing topped up",
+ g2_d:"One ear almost torn off", g2_t:"Ear sewn back on and reinforced",
+ g3_d:"Lost a button eye", g3_t:"New eye sewn on",
+ gal_note:"These are examples – the first real patients (with their owners’ permission) are coming soon.",
+ dn_title:"The donation project",
+ dn_intro:"The Plüschtier-Klinik is also a fundraiser: with every repair I collect donations for <span class=\"ph\">[a project that helps children – to be announced soon]</span>. Here you can see exactly how much comes together and where it goes.",
+ dn_gift_h:"Your donation", dn_gift_p:"Voluntary and any amount you like – there are two ways:<br><strong>Donate directly to the organisation</strong> (<a href=\"#\" class=\"ph\">[link to the organisation]</a>) – then you also get a donation receipt from them.<br><strong>Add an amount of your choice</strong> when you pay the cost contribution – I pass it on 100%.",
+ dn_cost_h:"The cost contribution", dn_cost_p:"Only covers materials and postage and is accounted for separately from donations.",
+ rep_h:"Donation report", rep_period:"Period", rep_in:"Collected so far", rep_amount:"Amount", rep_proof:"Confirmation", rep_first:"First report after launch",
+ rep_note:"After each transfer I’ll publish the organisation’s confirmation here. The amount only shows donations collected through the clinic – direct donations to the organisation aren’t included. I can’t issue receipts for donations made through the clinic; if you need one, it’s best to donate directly.",
+ about_photo:"Photo: your hands at work or your sewing table",
+ about_title:"About me", about_hi:"Hi, I’m <span class=\"ph\">[First name]</span>!",
+ about_p:"<span class=\"ph\">[A few sentences about you: How long have you been sewing? Why does this matter to you? Is there a plushie where it all began?]</span>",
+ adm_title:"Admit a patient", adm_p:"Tell me about your plushie: its name, what’s wrong, and a few photos. I’ll get back to you within <span class=\"ph\">[X]</span> days.",
+ adm_cond:"<strong>Clean plushies only, please</strong> – no mould, pests or smoke smell. By registering you accept the <a href=\"#bedingungen\">conditions</a>.",
+ adm_onlyde:"For now the form is only available in German – thanks for your patience.", adm_mail:"Questions? Write to me at <span class=\"ph\">[klinik@deine-domain.ch]</span>",
+ ft_love:"With needle, thread and patience.",
+ cond_h:"Conditions", cond_p:"<span class=\"ph\">Draft – check before launch.</span><ol><li><strong>Registration:</strong> please don’t send a plushie without registering first and receiving my confirmation by email.</li><li><strong>Cleanliness:</strong> please only send clean plushies – no mould, pests, heavy dirt or smoke smell. Otherwise I’ll send the plushie back untreated and you pay the return postage.</li><li><strong>Shipping:</strong> sending the plushie to me is at your own risk. Please pack it well and ideally use a tracked shipment.</li><li><strong>Cost contribution:</strong> after the diagnosis I’ll suggest a contribution for materials and return postage. Only send the plushie once we’ve agreed. If something unexpected comes up during treatment, I’ll contact you before continuing. The contribution is due before the plushie is sent back.</li><li><strong>No guarantee:</strong> I work with great care. But especially with very old or delicate plushies, I can’t guarantee that every repair succeeds or that the plushie looks exactly as it did before.</li><li><strong>Not repairable:</strong> if a repair isn’t possible, I’ll let you know. You then only pay the return postage.</li><li><strong>Photos:</strong> I take before/after photos for you. I only show them in the gallery if you agreed in the form. You can withdraw this consent at any time by email.</li><li><strong>Your data:</strong> I only use your name, email address, phone number (if you choose to give it) and return address for the treatment, payment and return shipping. As soon as your plushie has arrived back home, I delete your address and the other details.</li><li><strong>Donations:</strong> donations are voluntary and have no influence on the treatment. Donations you pay together with the cost contribution are passed on in full to the donation project.</li></ol>",
+ imp_h:"Legal notice",
+ imp_p:"Plüschtier-Klinik – private, non-profit initiative<br><span class=\"ph\">[First name Last name]</span><br><span class=\"ph\">[Town / address]</span>, Switzerland<br>Email: <span class=\"ph\">[klinik@deine-domain.ch]</span>",
+ dsg_h:"Privacy",
+ dsg_p:"<span class=\"ph\">Draft – check before launch.</span><br>This website is hosted via GitHub Pages (GitHub Inc., USA). When you visit, GitHub processes technically necessary data such as your IP address. The site uses no cookies and no tracking; only your language choice is stored locally in your browser.<br>If you fill in the admission form, your details (name, email, optional phone number, information about the plushie) and photos are sent to me via Tally (Tally BV, Belgium). You send me your return address by email. I use all of these details only to handle the repair, shipping and payment, and delete them as soon as your plushie has arrived back home. I only show photos in the gallery with your consent.<br>You can request access to, correction or deletion of your data at any time: <span class=\"ph\">[klinik@deine-domain.ch]</span>"
+}};
+
+/* Tally forms per language – add fr / en IDs when ready, e.g. fr:"abc123" */
+const FORMS = { de: "RWPNgd" };
+const formNote = document.getElementById('form-lang-note');
+function setForm(l){
+  const id = FORMS[l] || FORMS.de;
+  const url = "https://tally.so/embed/" + id + "?hideTitle=1&transparentBackground=1&dynamicHeight=1&formEventsForwarding=1";
+  formNote.hidden = !!FORMS[l];
+  const old = document.getElementById('tally-form');
+  if(old.dataset.tallySrc === url) return;
+  const f = old.cloneNode(false);
+  f.removeAttribute('src');
+  f.dataset.tallySrc = url;
+  old.replaceWith(f);
+  if(window.Tally) Tally.loadEmbeds();
+}
+window.addEventListener('load', () => setTimeout(() => {
+  const f = document.getElementById('tally-form');
+  if(!f.getAttribute('src')) f.src = f.dataset.tallySrc;   // fallback if the Tally script didn't load
+}, 2500));
+
+/* language switch */
+const els = document.querySelectorAll('[data-i18n]');
+const de = {}; els.forEach(e => { if(!(e.dataset.i18n in de)) de[e.dataset.i18n] = e.innerHTML; });
+T.de = de;
+const langBtns = document.querySelectorAll('.langs button');
+function setLang(l){
+  const d = T[l] || de;
+  els.forEach(e => { const k = e.dataset.i18n; e.innerHTML = (d[k] !== undefined) ? d[k] : de[k]; });
+  document.documentElement.lang = l;
+  setForm(l);
+  langBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  try { localStorage.setItem('lang', l); } catch(e){}
+}
+langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let start = null;
+try { start = localStorage.getItem('lang'); } catch(e){}
+if(!start){ const n = (navigator.language || 'de').slice(0,2); start = ['fr','en'].includes(n) ? n : 'de'; }
+setLang(start);
+
+/* open a footer section (e.g. #bedingungen) when linked */
+function openFromHash(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  if(el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView(); }
+}
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
+
+/* before / after switch */
+document.querySelectorAll('.ba').forEach(box => {
+  const btns = box.querySelectorAll('button[data-show]');
+  const show = s => { box.dataset.show = s; btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.show === s)); };
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.show)));
+  show(box.dataset.show || 'before');
+});
+</script>
+<script async src="https://tally.so/widgets/embed.js"></script>
+</body>
+</html>
